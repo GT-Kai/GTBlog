@@ -1,0 +1,153 @@
+---
+import '../styles/home.css';
+import '../styles/logo.css';
+import { siteConfig } from '../config';
+
+interface Props { title?: string; description?: string; }
+const { title, description = siteConfig.description } = Astro.props;
+const fullTitle = title ? `${title} · ${siteConfig.name}` : `${siteConfig.name} — 品牌标识`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com');
+const nav = [
+  { label: '首页', href: '/' },
+  { label: '文章', href: '/writing/' },
+  { label: '项目', href: '/projects/' },
+  { label: '关于', href: '/about/' },
+  { label: '品牌', href: '/logo/', active: true },
+];
+---
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1ece1" data-theme-color />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.toString()} />
+    <link rel="canonical" href={canonical.toString()} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/newsreader-latin-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/inter-latin-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+      try {
+        var stored = localStorage.getItem('liubai-theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = (stored === 'dark' || stored === 'light') ? stored : (dark ? 'dark' : 'light');
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳转到正文</a>
+
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label={`${siteConfig.name} — 返回首页`}>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="width:19px;height:19px">
+            <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-dasharray="104 34" transform="rotate(-38 32 32)" />
+            <circle cx="47" cy="16" r="3.4" fill="currentColor" />
+            <path d="M32 13 36.8 27.2 51 32 36.8 36.8 32 51 27.2 36.8 13 32 27.2 27.2Z" fill="currentColor" />
+          </svg>
+          <span class="brand-name">{siteConfig.name}</span>
+          <span class="brand-note">{siteConfig.englishName}</span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          {nav.map((item) => (
+            <a href={item.href} class:list={[{ 'is-active': item.active }]} aria-current={item.active ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换深浅色模式">
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 14.1A8.6 8.6 0 0 1 9.9 3.5a8.6 8.6 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+          <a class="header-contact" href="/">返回首页</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span class="footer-brand">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="width:14px;height:14px;color:var(--site-accent)">
+            <path d="M32 13 36.8 27.2 51 32 36.8 36.8 32 51 27.2 36.8 13 32 27.2 27.2Z" fill="currentColor" />
+          </svg>
+          {siteConfig.name} · 品牌标识
+        </span>
+        <span>轨道 · 星芒 · 数据点</span>
+        <span>拆解复杂，构建清晰</span>
+        <a href="/">回到首页 ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+        const THEME_KEY = 'liubai-theme';
+        const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+        const themeMeta = document.querySelector<HTMLMetaElement>('[data-theme-color]');
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function paintTheme(theme: 'dark' | 'light') {
+          root.dataset.theme = theme;
+          themeMeta?.setAttribute('content', theme === 'dark' ? '#161311' : '#f1ece1');
+          if (themeButton) {
+            const next = theme === 'dark' ? '浅色' : '深色';
+            themeButton.setAttribute('aria-label', `切换到${next}模式`);
+            themeButton.setAttribute('title', `切换到${next}模式`);
+          }
+        }
+
+        paintTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+        themeButton?.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          paintTheme(next);
+          try { localStorage.setItem(THEME_KEY, next); } catch (error) {}
+        });
+
+        systemTheme.addEventListener?.('change', (event) => {
+          try {
+            const stored = localStorage.getItem(THEME_KEY);
+            if (stored !== 'dark' && stored !== 'light') paintTheme(event.matches ? 'dark' : 'light');
+          } catch (error) {}
+        });
+
+        const header = document.querySelector('[data-header]');
+        const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 10);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
+        if ('IntersectionObserver' in window && !reduceMotion.matches) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+          revealItems.forEach((item) => io.observe(item));
+          window.setTimeout(() => revealItems.forEach((item) => item.classList.add('is-visible')), 2600);
+        } else {
+          revealItems.forEach((item) => item.classList.add('is-visible'));
+        }
+      })();
+    </script>
+  </body>
+</html>

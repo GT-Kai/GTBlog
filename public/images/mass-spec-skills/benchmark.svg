@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <rect width="700" height="420" fill="#f3efe7"/>
+
+  <!-- legend -->
+  <rect x="90" y="26" width="12" height="12" rx="3" fill="#c9bfae"/>
+  <text x="110" y="37" font-size="12.5" fill="#6b6153">无网络、无技能</text>
+  <rect x="250" y="26" width="12" height="12" rx="3" fill="#8a6845"/>
+  <text x="270" y="37" font-size="12.5" fill="#6b6153">联网 + Mass Spec Skills</text>
+
+  <!-- gridlines -->
+  <g stroke="#ddd4c5" stroke-width="1">
+    <line x1="90" y1="70" x2="660" y2="70"/>
+    <line x1="90" y1="135" x2="660" y2="135"/>
+    <line x1="90" y1="200" x2="660" y2="200"/>
+    <line x1="90" y1="265" x2="660" y2="265"/>
+  </g>
+  <line x1="90" y1="330" x2="660" y2="330" stroke="#857a6b" stroke-width="1.5"/>
+  <g font-size="11.5" fill="#857a6b" text-anchor="end">
+    <text x="80" y="74">100%</text>
+    <text x="80" y="139">75%</text>
+    <text x="80" y="204">50%</text>
+    <text x="80" y="269">25%</text>
+    <text x="80" y="334">0%</text>
+  </g>
+
+  <!-- Gemini 3.8 Flash -->
+  <rect x="121" y="319.5" width="56" height="10.5" rx="3" fill="#c9bfae"/>
+  <text x="149" y="312" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6b6153">&lt;4%</text>
+  <rect x="193" y="77.8" width="56" height="252.2" rx="3" fill="#8a6845"/>
+  <text x="221" y="70" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6d5137">≈97%</text>
+  <text x="185" y="352" text-anchor="middle" font-size="13" font-weight="600" fill="#262119">Gemini 3.8 Flash</text>
+  <text x="185" y="370" text-anchor="middle" font-size="11.5" fill="#857a6b">轻量模型</text>
+
+  <!-- Gemini 4 Argon -->
+  <rect x="311" y="319.5" width="56" height="10.5" rx="3" fill="#c9bfae"/>
+  <text x="339" y="312" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6b6153">&lt;4%</text>
+  <rect x="383" y="77.8" width="56" height="252.2" rx="3" fill="#8a6845"/>
+  <text x="411" y="70" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6d5137">≈97%</text>
+  <text x="375" y="352" text-anchor="middle" font-size="13" font-weight="600" fill="#262119">Gemini 4 Argon</text>
+  <text x="375" y="370" text-anchor="middle" font-size="11.5" fill="#857a6b">前沿模型</text>
+
+  <!-- Gemini 4 Carbon -->
+  <rect x="501" y="319.5" width="56" height="10.5" rx="3" fill="#c9bfae"/>
+  <text x="529" y="312" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6b6153">&lt;4%</text>
+  <rect x="573" y="77.8" width="56" height="252.2" rx="3" fill="#8a6845"/>
+  <text x="601" y="70" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6d5137">≈97%</text>
+  <text x="565" y="352" text-anchor="middle" font-size="13" font-weight="600" fill="#262119">Gemini 4 Carbon</text>
+  <text x="565" y="370" text-anchor="middle" font-size="11.5" fill="#857a6b">前沿模型</text>
+
+  <!-- footnote -->
+  <text x="90" y="402" font-size="11.5" fill="#857a6b">基准：MoNA · Enamine REAL MS/MS 数据集中 100 种已有公共参考谱图的化合物（官方评测口径）</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 96" width="150" height="96" role="img" aria-label="GT wordmark">
+  <text x="4" y="72" font-family="Newsreader, Georgia, serif" font-size="64" font-weight="500" letter-spacing="1" fill="#191713">GT</text>
+  <g transform="translate(96 2) scale(.4)">
+    <path d="M32 13 36.8 27.2 51 32 36.8 36.8 32 51 27.2 36.8 13 32 27.2 27.2Z" fill="#b8441f"/>
+  </g>
+</svg>

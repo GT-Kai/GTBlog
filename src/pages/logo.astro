@@ -1,0 +1,479 @@
+---
+import BrandLayout from '../layouts/BrandLayout.astro';
+import { siteConfig } from '../config';
+---
+
+<BrandLayout title="品牌标识" description="GT 博客的 Logo 设计系统：轨道、星芒与数据点，可实时调整并导出 SVG / PNG。">
+  <section class="studio-hero shell" aria-labelledby="studio-title">
+    <p class="eyebrow" data-reveal>Brand / 品牌标识<span class="dot" aria-hidden="true"></span>Logo system</p>
+    <h1 class="studio-title" id="studio-title" data-reveal style="--delay: 1">一枚属于 <em>{siteConfig.name}</em> 的标识。</h1>
+    <p class="studio-lede" data-reveal style="--delay: 2">
+      轨道代表持续运转的知识系统，星芒代表把复杂拆解后得到的清晰，轨道上的数据点则来自计算蛋白组学的日常。
+      三者收进同一个符号，在 16px 的 favicon 与大幅海报之间都能被辨认。右侧的调整会实时作用于预览与导出。
+    </p>
+  </section>
+
+  <section class="studio shell" aria-label="Logo 工作台">
+    <div class="studio-grid">
+      <div class="preview-col" data-reveal>
+        <div class="preview-stage" id="stage" data-bg="paper">
+          <div class="preview-grid" id="preview-grid" hidden aria-hidden="true"></div>
+          <div class="preview-art" id="preview-art"></div>
+          <span class="preview-size" id="preview-size">256 × 256 px</span>
+        </div>
+        <div class="preview-meta">
+          <span id="variant-label">图标 / Mark</span>
+          <span id="palette-label">纸面 · #B8441F</span>
+        </div>
+        <div class="size-strip" aria-label="小尺寸预览">
+          <div class="size-cell"><span id="size-16"></span><span>16</span></div>
+          <div class="size-cell"><span id="size-32"></span><span>32</span></div>
+          <div class="size-cell"><span id="size-64"></span><span>64</span></div>
+          <div class="size-cell"><span id="size-128"></span><span>128</span></div>
+        </div>
+      </div>
+
+      <aside class="control-rail" aria-label="标识调整工具" data-reveal style="--delay: 1">
+        <div class="rail-head">
+          <span class="mono-label">Controls / 调整</span>
+          <button class="rail-action" type="button" id="btn-reset">重置</button>
+          <button class="rail-action" type="button" id="btn-random">随机</button>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="ctl-variant">形态 Variant</label>
+          <select class="studio-select" id="ctl-variant">
+            <option value="mark">图标 Mark</option>
+            <option value="badge">徽章 Badge</option>
+            <option value="lockup">横版 Lockup</option>
+            <option value="wordmark">字标 Wordmark</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="ctl-scale">预览尺寸 Scale<span class="control-value" id="val-scale">256px</span></label>
+          <input type="range" id="ctl-scale" min="96" max="480" step="8" value="256" />
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="ctl-theme">配色 Theme</label>
+          <select class="studio-select" id="ctl-theme">
+            <option value="paper">纸面 · 朱砂</option>
+            <option value="ink">墨色 · 单色</option>
+            <option value="dark">暗夜 · 暖橙</option>
+            <option value="mono">纯墨 · 透明</option>
+            <option value="custom">自定义</option>
+          </select>
+          <div class="color-field">
+            <input type="color" id="ctl-accent" value="#b8441f" aria-label="主色" />
+            <code id="val-accent">#B8441F</code>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="ctl-bg">背景 Background</label>
+          <select class="studio-select" id="ctl-bg">
+            <option value="paper">纸面</option>
+            <option value="surface">浅表面</option>
+            <option value="ink">墨色</option>
+            <option value="dark">暗夜</option>
+            <option value="transparent">透明</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">星芒 Star</span>
+          <div class="segmented" role="group" aria-label="星芒样式">
+            <button type="button" id="ctl-solid" aria-pressed="true">实心</button>
+            <button type="button" id="ctl-outline" aria-pressed="false">描边</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="switch">
+            <input type="checkbox" id="ctl-orbit" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">显示轨道与数据点</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="ctl-grid" />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">显示结构网格</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="ctl-sublabel" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">横版副标 FREAKAI</span>
+          </label>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="ctl-radius">徽章圆角 Radius<span class="control-value" id="val-radius">14</span></label>
+          <input type="range" id="ctl-radius" min="0" max="32" step="1" value="14" />
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="ctl-tracking">字距 Tracking<span class="control-value" id="val-tracking">1</span></label>
+          <input type="range" id="ctl-tracking" min="0" max="8" step="0.5" value="1" />
+        </div>
+
+        <div class="export-group">
+          <span class="control-label">导出 Export</span>
+          <div class="export-row">
+            <button class="export-btn" type="button" id="btn-copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              复制 SVG
+            </button>
+            <button class="export-btn" type="button" id="btn-svg">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              下载 SVG
+            </button>
+            <button class="export-btn primary" type="button" id="btn-png">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="m5 17 4-4 3 3 3-4 4 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              下载 PNG（1024px）
+            </button>
+          </div>
+          <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="usage shell" aria-labelledby="usage-title">
+    <header class="usage-head" data-reveal>
+      <p class="section-index"><span>02</span> 使用规范</p>
+      <h2 class="usage-title" id="usage-title">让标识在 <em>任何地方</em> 都成立。</h2>
+    </header>
+
+    <div class="usage-grid">
+      <article class="usage-card" data-reveal>
+        <h3>四种形态 Variants</h3>
+        <div class="variant-gallery">
+          <div class="variant-cell"><span id="gallery-mark"></span><span>Mark</span></div>
+          <div class="variant-cell"><span id="gallery-badge"></span><span>Badge</span></div>
+          <div class="variant-cell"><span id="gallery-lockup"></span><span>Lockup</span></div>
+          <div class="variant-cell"><span id="gallery-wordmark"></span><span>Wordmark</span></div>
+        </div>
+      </article>
+
+      <article class="usage-card" data-reveal style="--delay: 1">
+        <h3>留白 Clear space</h3>
+        <div class="clearspace-demo" id="clearspace"></div>
+        <p style="margin-top:14px">四周至少保留等于星芒半径的留白（约标识宽度的 30%），不要让文字或边框侵入虚线区域。</p>
+      </article>
+
+      <article class="usage-card" data-reveal>
+        <h3>色彩 Palette</h3>
+        <div class="swatches">
+          <div class="swatch"><span class="swatch-chip" style="background:#b8441f"></span><strong>朱砂 Accent</strong><code>#B8441F</code></div>
+          <div class="swatch"><span class="swatch-chip" style="background:#191713"></span><strong>墨色 Ink</strong><code>#191713</code></div>
+          <div class="swatch"><span class="swatch-chip" style="background:#f1ece1"></span><strong>纸面 Paper</strong><code>#F1ECE1</code></div>
+          <div class="swatch"><span class="swatch-chip" style="background:#6a6256"></span><strong>灰褐 Muted</strong><code>#6A6256</code></div>
+          <div class="swatch"><span class="swatch-chip" style="background:#faf6ed"></span><strong>表面 Surface</strong><code>#FAF6ED</code></div>
+          <div class="swatch"><span class="swatch-chip" style="background:#e8875f"></span><strong>暖橙 Dark accent</strong><code>#E8875F</code></div>
+        </div>
+      </article>
+
+      <article class="usage-card" data-reveal style="--delay: 1">
+        <h3>规则 Rules</h3>
+        <ul class="rules">
+          <li>最小尺寸：图标 16px，横版组合高度不小于 24px。</li>
+          <li>深色背景使用暖橙 #E8875F 或纸面反白，保持对比度。</li>
+          <li>不要拉伸、旋转、加投影或更换低对比配色。</li>
+          <li>favicon 与头像优先使用徽章 Badge 形态。</li>
+        </ul>
+        <div class="asset-links">
+          <a class="asset-link" href="/brand/gt-mark.svg" download>gt-mark.svg</a>
+          <a class="asset-link" href="/brand/gt-badge.svg" download>gt-badge.svg</a>
+          <a class="asset-link" href="/brand/gt-lockup.svg" download>gt-lockup.svg</a>
+          <a class="asset-link" href="/brand/gt-wordmark.svg" download>gt-wordmark.svg</a>
+          <a class="asset-link" href="/brand/gt-favicon.svg" download>gt-favicon.svg</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BrandLayout>
+
+<script>
+  (() => {
+    'use strict';
+
+    const STAR = 'M32 13 36.8 27.2 51 32 36.8 36.8 32 51 27.2 36.8 13 32 27.2 27.2Z';
+    const ASPECT = { mark: 1, badge: 1, lockup: 168 / 96, wordmark: 150 / 96 };
+    const VARIANT_LABEL = { mark: '图标 / Mark', badge: '徽章 / Badge', lockup: '横版 / Lockup', wordmark: '字标 / Wordmark' };
+    const THEME_LABEL = { paper: '纸面', ink: '墨色', dark: '暗夜', mono: '纯墨', custom: '自定义' };
+    const PRESETS = {
+      paper: { accent: '#b8441f', ink: '#191713', orbitColor: '#6a6256', bg: 'paper' },
+      ink: { accent: '#191713', ink: '#191713', orbitColor: '#6a6256', bg: 'paper' },
+      dark: { accent: '#e8875f', ink: '#ece5d8', orbitColor: '#a89d8d', bg: 'dark' },
+      mono: { accent: '#191713', ink: '#191713', orbitColor: '#191713', bg: 'transparent' },
+    };
+    const DEFAULTS = {
+      variant: 'mark', scale: 256, theme: 'paper',
+      accent: '#b8441f', ink: '#191713', orbitColor: '#6a6256', bg: 'paper',
+      orbit: true, starStyle: 'solid', grid: false, radius: 14, tracking: 1, sublabel: true,
+    };
+    const state = { ...DEFAULTS };
+
+    function $<T extends HTMLElement>(id: string): T {
+      return document.getElementById(id) as T;
+    }
+
+    const els = {
+      stage: $('stage'), art: $('preview-art'), grid: $('preview-grid'), size: $('preview-size'),
+      variantLabel: $('variant-label'), paletteLabel: $('palette-label'),
+      variant: $<HTMLSelectElement>('ctl-variant'), scale: $<HTMLInputElement>('ctl-scale'),
+      theme: $<HTMLSelectElement>('ctl-theme'), accent: $<HTMLInputElement>('ctl-accent'),
+      bg: $<HTMLSelectElement>('ctl-bg'), orbit: $<HTMLInputElement>('ctl-orbit'),
+      gridToggle: $<HTMLInputElement>('ctl-grid'), sublabel: $<HTMLInputElement>('ctl-sublabel'),
+      radius: $<HTMLInputElement>('ctl-radius'), tracking: $<HTMLInputElement>('ctl-tracking'),
+      solid: $<HTMLButtonElement>('ctl-solid'), outline: $<HTMLButtonElement>('ctl-outline'),
+      valScale: $('val-scale'), valAccent: $('val-accent'), valRadius: $('val-radius'), valTracking: $('val-tracking'),
+      status: $('export-status'),
+    };
+
+    function markGroup(s: typeof state, light = false, sw = 2.2) {
+      const starColor = light ? '#fff8f1' : s.accent;
+      const orbitColor = light ? 'rgba(255,248,241,0.78)' : s.orbitColor;
+      const nodeColor = light ? '#fff8f1' : s.accent;
+      const star = s.starStyle === 'outline'
+        ? `<path d="${STAR}" fill="none" stroke="${starColor}" stroke-width="2.6" stroke-linejoin="round"/>`
+        : `<path d="${STAR}" fill="${starColor}"/>`;
+      const orbit = s.orbit
+        ? `<circle cx="32" cy="32" r="22" fill="none" stroke="${orbitColor}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="104 34" transform="rotate(-38 32 32)"/><circle cx="47" cy="16" r="3.1" fill="${nodeColor}"/>`
+        : '';
+      return orbit + star;
+    }
+
+    function buildSVG(s: typeof state, height?: number) {
+      const aspect = ASPECT[s.variant as keyof typeof ASPECT];
+      const dims = height ? ` width="${Math.round(height * aspect)}" height="${height}"` : '';
+      let vb = '0 0 64 64';
+      let inner = '';
+      if (s.variant === 'mark') {
+        inner = markGroup(s);
+      } else if (s.variant === 'badge') {
+        inner = `<rect width="64" height="64" rx="${s.radius}" fill="${s.accent}"/><g transform="translate(8 8) scale(.75)">${markGroup(s, true, 2.9)}</g>`;
+      } else if (s.variant === 'lockup') {
+        vb = '0 0 168 96';
+        const sub = s.sublabel
+          ? `<text x="85" y="82" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="3" fill="${s.orbitColor}">FREAKAI</text>`
+          : '';
+        inner = `<g transform="translate(0 16)">${markGroup(s)}</g><text x="84" y="62" font-family="Newsreader, Georgia, serif" font-size="46" font-weight="500" letter-spacing="${s.tracking}" fill="${s.ink}">GT</text>${sub}`;
+      } else {
+        vb = '0 0 150 96';
+        inner = `<text x="4" y="72" font-family="Newsreader, Georgia, serif" font-size="64" font-weight="500" letter-spacing="${s.tracking}" fill="${s.ink}">GT</text><g transform="translate(96 2) scale(.4)"><path d="${STAR}" fill="${s.accent}"/></g>`;
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${dims} role="img" aria-label="GT logo">${inner}</svg>`;
+    }
+
+    function render() {
+      const h = state.scale;
+      els.art.innerHTML = buildSVG(state, h);
+      els.stage.dataset.bg = state.bg;
+      els.grid.hidden = !state.grid;
+      const aspect = ASPECT[state.variant as keyof typeof ASPECT];
+      els.size.textContent = `${Math.round(h * aspect)} × ${h} px`;
+      els.variantLabel.textContent = VARIANT_LABEL[state.variant as keyof typeof VARIANT_LABEL];
+      els.paletteLabel.textContent = `${THEME_LABEL[state.theme as keyof typeof THEME_LABEL]} · ${state.accent.toUpperCase()}`;
+      const iconState = { ...state, variant: state.variant === 'badge' ? 'badge' : 'mark' };
+      [16, 32, 64, 128].forEach((sz) => {
+        const cell = document.getElementById(`size-${sz}`);
+        if (cell) cell.innerHTML = buildSVG(iconState, sz);
+      });
+      els.radius.disabled = state.variant !== 'badge';
+      els.tracking.disabled = state.variant !== 'lockup' && state.variant !== 'wordmark';
+      els.sublabel.disabled = state.variant !== 'lockup';
+      els.valScale.textContent = `${h}px`;
+      els.valAccent.textContent = state.accent.toUpperCase();
+      els.valRadius.textContent = String(state.radius);
+      els.valTracking.textContent = String(state.tracking);
+    }
+
+    function syncUI() {
+      els.variant.value = state.variant;
+      els.scale.value = String(state.scale);
+      els.theme.value = state.theme;
+      els.accent.value = state.accent;
+      els.bg.value = state.bg;
+      els.orbit.checked = state.orbit;
+      els.gridToggle.checked = state.grid;
+      els.sublabel.checked = state.sublabel;
+      els.radius.value = String(state.radius);
+      els.tracking.value = String(state.tracking);
+      els.solid.setAttribute('aria-pressed', String(state.starStyle === 'solid'));
+      els.outline.setAttribute('aria-pressed', String(state.starStyle === 'outline'));
+    }
+
+    function applyTheme(name: string) {
+      const preset = PRESETS[name as keyof typeof PRESETS];
+      if (!preset) return;
+      state.theme = name;
+      state.accent = preset.accent;
+      state.ink = preset.ink;
+      state.orbitColor = preset.orbitColor;
+      state.bg = preset.bg;
+      syncUI();
+      render();
+    }
+
+    let statusTimer: number | undefined;
+    function status(message: string) {
+      els.status.textContent = message;
+      window.clearTimeout(statusTimer);
+      statusTimer = window.setTimeout(() => { els.status.textContent = ''; }, 3200);
+    }
+
+    function triggerDownload(blob: Blob, name: string) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    let fontCSS: string | null = null;
+    async function getFontCSS() {
+      if (fontCSS) return fontCSS;
+      const files: Array<[string, string, string]> = [
+        ['Newsreader', '/fonts/newsreader-latin-normal.woff2', '100 900'],
+        ['IBM Plex Mono', '/fonts/ibm-plex-mono-latin-400.woff2', '400'],
+      ];
+      const faces = await Promise.all(files.map(async ([family, url, weight]) => {
+        const buffer = await (await fetch(url)).arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+        return `@font-face{font-family:'${family}';src:url(data:font/woff2;base64,${btoa(binary)}) format('woff2');font-weight:${weight};font-style:normal;}`;
+      }));
+      fontCSS = faces.join('');
+      return fontCSS;
+    }
+
+    async function copySVG() {
+      const text = buildSVG(state);
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        status('已复制当前 SVG 到剪贴板');
+      } catch (error) {
+        status('复制失败，请使用下载 SVG');
+      }
+    }
+
+    function downloadSVG() {
+      const blob = new Blob([buildSVG(state)], { type: 'image/svg+xml;charset=utf-8' });
+      triggerDownload(blob, `gt-${state.variant}.svg`);
+      status(`已下载 gt-${state.variant}.svg`);
+    }
+
+    async function downloadPNG() {
+      status('正在生成 PNG…');
+      try {
+        let svg = buildSVG(state);
+        const hasText = state.variant === 'lockup' || state.variant === 'wordmark';
+        if (hasText) {
+          const css = await getFontCSS();
+          svg = svg.replace(/<svg([^>]*)>/, `<svg$1><defs><style>${css}</style></defs>`);
+        }
+        const aspect = ASPECT[state.variant as keyof typeof ASPECT];
+        const height = state.variant === 'mark' || state.variant === 'badge' ? 1024 : 960;
+        const width = Math.round(height * aspect);
+        const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) { URL.revokeObjectURL(url); status('PNG 生成失败'); return; }
+          ctx.drawImage(img, 0, 0, width, height);
+          URL.revokeObjectURL(url);
+          canvas.toBlob((png) => {
+            if (!png) { status('PNG 生成失败'); return; }
+            triggerDownload(png, `gt-${state.variant}.png`);
+            status(`已下载 ${width}×${height} PNG`);
+          }, 'image/png');
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); status('PNG 生成失败'); };
+        img.src = url;
+      } catch (error) {
+        status('PNG 生成失败');
+      }
+    }
+
+    function randomize() {
+      const accents = ['#b8441f', '#1f6fb8', '#3f8f4f', '#b83280', '#c77d1f', '#2a7d7d'];
+      const variants = ['mark', 'badge', 'lockup', 'wordmark'];
+      const bgs = ['paper', 'surface', 'dark'];
+      state.variant = variants[Math.floor(Math.random() * variants.length)];
+      state.accent = accents[Math.floor(Math.random() * accents.length)];
+      state.bg = bgs[Math.floor(Math.random() * bgs.length)];
+      const darkBg = state.bg === 'dark';
+      state.ink = darkBg ? '#ece5d8' : '#191713';
+      state.orbitColor = darkBg ? '#a89d8d' : '#6a6256';
+      state.theme = 'custom';
+      state.orbit = Math.random() > 0.25;
+      state.starStyle = Math.random() > 0.5 ? 'solid' : 'outline';
+      state.radius = 6 + Math.floor(Math.random() * 22);
+      state.tracking = Math.round(Math.random() * 12) / 2;
+      state.sublabel = Math.random() > 0.3;
+      syncUI();
+      render();
+      status('已随机生成一组方案');
+    }
+
+    function reset() {
+      Object.assign(state, DEFAULTS);
+      syncUI();
+      render();
+      status('已恢复默认方案');
+    }
+
+    function renderGallery() {
+      const gallery: Array<[string, string]> = [['mark', 'gallery-mark'], ['badge', 'gallery-badge'], ['lockup', 'gallery-lockup'], ['wordmark', 'gallery-wordmark']];
+      gallery.forEach(([variant, id]) => {
+        const cell = document.getElementById(id);
+        if (cell) cell.innerHTML = buildSVG({ ...DEFAULTS, variant }, variant === 'lockup' || variant === 'wordmark' ? 64 : 72);
+      });
+      const clear = document.getElementById('clearspace');
+      if (clear) clear.innerHTML = buildSVG({ ...DEFAULTS, variant: 'mark' }, 96);
+    }
+
+    els.variant.addEventListener('change', () => { state.variant = els.variant.value; render(); });
+    els.scale.addEventListener('input', () => { state.scale = Number(els.scale.value); render(); });
+    els.theme.addEventListener('change', () => applyTheme(els.theme.value));
+    els.accent.addEventListener('input', () => { state.accent = els.accent.value; state.theme = 'custom'; syncUI(); render(); });
+    els.bg.addEventListener('change', () => { state.bg = els.bg.value; render(); });
+    els.orbit.addEventListener('change', () => { state.orbit = els.orbit.checked; render(); });
+    els.gridToggle.addEventListener('change', () => { state.grid = els.gridToggle.checked; render(); });
+    els.sublabel.addEventListener('change', () => { state.sublabel = els.sublabel.checked; render(); });
+    els.radius.addEventListener('input', () => { state.radius = Number(els.radius.value); render(); });
+    els.tracking.addEventListener('input', () => { state.tracking = Number(els.tracking.value); render(); });
+    els.solid.addEventListener('click', () => { state.starStyle = 'solid'; syncUI(); render(); });
+    els.outline.addEventListener('click', () => { state.starStyle = 'outline'; syncUI(); render(); });
+    $('btn-reset').addEventListener('click', reset);
+    $('btn-random').addEventListener('click', randomize);
+    $('btn-copy').addEventListener('click', copySVG);
+    $('btn-svg').addEventListener('click', downloadSVG);
+    $('btn-png').addEventListener('click', downloadPNG);
+
+    syncUI();
+    render();
+    renderGallery();
+  })();
+</script>
