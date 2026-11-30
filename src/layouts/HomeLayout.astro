@@ -4,7 +4,7 @@ import { siteConfig } from '../config';
 
 interface Props { title?: string; description?: string; }
 const { title, description = siteConfig.description } = Astro.props;
-const fullTitle = title ? `${title} · ${siteConfig.name}` : `${siteConfig.name} — 给思想一个安静生长的地方`;
+const fullTitle = title ? `${title} · ${siteConfig.name}` : `${siteConfig.name} — 计算蛋白组学 · 工程实践 · 阅读笔记`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com');
 const currentYear = new Date().getFullYear();
 const yearLabel = siteConfig.startYear === currentYear ? `${currentYear}` : `${siteConfig.startYear}–${currentYear}`;
@@ -51,10 +51,10 @@ const yearLabel = siteConfig.startYear === currentYear ? `${currentYear}` : `${s
         </a>
 
         <nav class="site-nav" aria-label="主导航">
-          <a href="#focus" data-nav>关注</a>
+          <a href="#writing" data-nav>文章</a>
           <a href="#projects" data-nav>项目</a>
-          <a href="#notes" data-nav>笔记</a>
           <a href="#about" data-nav>关于</a>
+          <a href="#contact" data-nav>联系</a>
         </nav>
 
         <div class="header-actions">
@@ -80,7 +80,7 @@ const yearLabel = siteConfig.startYear === currentYear ? `${currentYear}` : `${s
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="currentColor" /></svg>
           {siteConfig.name}
         </span>
-        <span>© {yearLabel} · 以 Newsreader、Inter 与 IBM Plex Mono 排版</span>
+        <span>© {yearLabel} · 计算蛋白组学 · 工程实践 · 阅读笔记</span>
         <span>手工构建 · 无 Cookie · 无追踪</span>
         <a href="#top">回到顶部 ↑</a>
       </div>

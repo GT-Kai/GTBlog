@@ -6,7 +6,7 @@ export const siteConfig = {
   role: '西湖大学工学院智能信息专业博士生',
   headline: '拆解复杂，\n构建清晰。',
   intro: '在西湖大学做计算蛋白组学，也记录工程实践、阅读笔记与长期思考。把复杂问题拆开验证，再将真正有用的部分重新连接。',
-  description: 'GT 是一个记录计算蛋白组学、工程实践与阅读思考的个人博客。',
+  description: 'GT 的个人博客：计算蛋白组学、质谱分析与工程实践。',
   email: 'lichangkai@westlake.edu.cn', // 例如 hello@yourdomain.com；留空则不显示邮箱按钮
   github: 'https://github.com/GT-Kai', // 例如 https://github.com/yourname；留空则不显示 GitHub 链接
   location: '杭州 · 西湖大学',
@@ -19,6 +19,17 @@ export const siteConfig = {
 export const projects = [
   {
     number: '01',
+    category: '独立项目',
+    status: '进行中',
+    stack: ['质谱', 'mzML', '本地优先'],
+    name: 'MSWeave',
+    description: '一个本地优先、证据优先的质谱分析工作台：把化合物、候选前体、碎片峰与注释之间的链路摊开，让结论可以回到原始峰。',
+    accent: 'sage',
+    link: '/writing/msweave-mass-spectrometry-workbench/',
+    linkLabel: '读设计取舍',
+  },
+  {
+    number: '02',
     category: '博士研究',
     status: '进行中',
     stack: ['计算蛋白组学', '数据分析', '可复现'],
@@ -29,7 +40,7 @@ export const projects = [
     linkLabel: '了解方向',
   },
   {
-    number: '02',
+    number: '03',
     category: '持续生长',
     status: '持续更新',
     stack: ['写作', '链接', '复盘'],
@@ -40,12 +51,12 @@ export const projects = [
     linkLabel: '探索文章',
   },
   {
-    number: '03',
+    number: '04',
     category: '长期维护',
     status: '持续更新',
     stack: ['Astro', 'Markdown', 'RSS'],
     name: 'GT Blog',
-    description: '这个站点本身：一个安静、快速、可以长期维护的写作与归档空间。',
+    description: '这个站点本身：一个快速、可以长期维护的写作与归档空间。',
     accent: 'sand',
     link: '/about/',
     linkLabel: '关于本站',
