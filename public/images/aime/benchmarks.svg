@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <rect width="700" height="400" fill="#f3efe7"/>
+  <text x="350" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#262119">预测谱与实验谱的平均余弦相似度（据 Fig. 3a、3d、3f 重绘）</text>
+
+  <!-- grid -->
+  <g stroke="#ddd4c5" stroke-width="1">
+    <line x1="80" y1="60" x2="680" y2="60"/>
+    <line x1="80" y1="108" x2="680" y2="108"/>
+    <line x1="80" y1="156" x2="680" y2="156"/>
+    <line x1="80" y1="204" x2="680" y2="204"/>
+    <line x1="80" y1="252" x2="680" y2="252"/>
+  </g>
+  <line x1="80" y1="300" x2="680" y2="300" stroke="#857a6b" stroke-width="1.5"/>
+  <g font-size="10.5" fill="#6b6153" text-anchor="end">
+    <text x="72" y="304">0</text>
+    <text x="72" y="256">0.2</text>
+    <text x="72" y="208">0.4</text>
+    <text x="72" y="160">0.6</text>
+    <text x="72" y="112">0.8</text>
+    <text x="72" y="64">1.0</text>
+  </g>
+
+  <!-- NIST20 -->
+  <text x="180" y="326" text-anchor="middle" font-size="12.5" font-weight="600" fill="#262119">NIST20 测试集</text>
+  <text x="180" y="342" text-anchor="middle" font-size="10.5" fill="#6b6153">与训练集同源</text>
+  <rect x="105" y="100.8" width="22" height="199.2" fill="#b24a36"/>
+  <text x="116" y="94" text-anchor="middle" font-size="10.5" fill="#b24a36" font-weight="600">0.83</text>
+  <rect x="130" y="122.4" width="22" height="177.6" fill="#c9b79b"/>
+  <text x="141" y="116" text-anchor="middle" font-size="10.5" fill="#6b6153">0.74</text>
+  <rect x="155" y="124.8" width="22" height="175.2" fill="#bfae94"/>
+  <text x="166" y="118" text-anchor="middle" font-size="10.5" fill="#6b6153">0.73</text>
+  <rect x="180" y="132" width="22" height="168" fill="#b4a289"/>
+  <text x="191" y="126" text-anchor="middle" font-size="10.5" fill="#6b6153">0.70</text>
+  <rect x="205" y="139.2" width="22" height="160.8" fill="#a89780"/>
+  <text x="216" y="133" text-anchor="middle" font-size="10.5" fill="#6b6153">0.67</text>
+  <rect x="230" y="153.6" width="22" height="146.4" fill="#9c8c76"/>
+  <text x="241" y="147" text-anchor="middle" font-size="10.5" fill="#6b6153">0.61</text>
+
+  <!-- CASMI -->
+  <text x="380" y="326" text-anchor="middle" font-size="12.5" font-weight="600" fill="#262119">CASMI 2022</text>
+  <text x="380" y="342" text-anchor="middle" font-size="10.5" fill="#6b6153">挑战赛盲测集</text>
+  <rect x="305" y="139.2" width="22" height="160.8" fill="#b24a36"/>
+  <text x="316" y="132" text-anchor="middle" font-size="10.5" fill="#b24a36" font-weight="600">0.67</text>
+  <rect x="330" y="158.4" width="22" height="141.6" fill="#c9b79b"/>
+  <text x="341" y="152" text-anchor="middle" font-size="10.5" fill="#6b6153">0.59</text>
+  <rect x="355" y="160.8" width="22" height="139.2" fill="#bfae94"/>
+  <text x="366" y="154" text-anchor="middle" font-size="10.5" fill="#6b6153">0.58</text>
+  <rect x="380" y="165.6" width="22" height="134.4" fill="#b4a289"/>
+  <text x="391" y="159" text-anchor="middle" font-size="10.5" fill="#6b6153">0.56</text>
+  <rect x="405" y="170.4" width="22" height="129.6" fill="#a89780"/>
+  <text x="416" y="164" text-anchor="middle" font-size="10.5" fill="#6b6153">0.54</text>
+  <rect x="430" y="184.8" width="22" height="115.2" fill="#9c8c76"/>
+  <text x="441" y="178" text-anchor="middle" font-size="10.5" fill="#6b6153">0.48</text>
+
+  <!-- MassSpecGym -->
+  <text x="580" y="326" text-anchor="middle" font-size="12.5" font-weight="600" fill="#262119">MassSpecGym</text>
+  <text x="580" y="342" text-anchor="middle" font-size="10.5" fill="#6b6153">社区基准</text>
+  <rect x="505" y="158.4" width="22" height="141.6" fill="#b24a36"/>
+  <text x="516" y="152" text-anchor="middle" font-size="10.5" fill="#b24a36" font-weight="600">0.59</text>
+  <rect x="530" y="177.6" width="22" height="122.4" fill="#c9b79b"/>
+  <text x="541" y="171" text-anchor="middle" font-size="10.5" fill="#6b6153">0.51</text>
+  <rect x="555" y="177.6" width="22" height="122.4" fill="#bfae94"/>
+  <text x="566" y="171" text-anchor="middle" font-size="10.5" fill="#6b6153">0.51</text>
+  <rect x="580" y="208.8" width="22" height="91.2" fill="#b4a289"/>
+  <text x="591" y="202" text-anchor="middle" font-size="10.5" fill="#6b6153">0.38</text>
+  <rect x="605" y="208.8" width="22" height="91.2" fill="#a89780"/>
+  <text x="616" y="202" text-anchor="middle" font-size="10.5" fill="#6b6153">0.38</text>
+  <rect x="630" y="292" width="22" height="8" fill="#9c8c76" opacity="0.35"/>
+  <text x="641" y="286" text-anchor="middle" font-size="10.5" fill="#9a8f7e">—</text>
+
+  <!-- legend -->
+  <g font-size="11" fill="#6b6153">
+    <rect x="120" y="366" width="12" height="12" fill="#b24a36"/><text x="138" y="376">AIMe</text>
+    <rect x="190" y="366" width="12" height="12" fill="#c9b79b"/><text x="208" y="376">ICEBERG</text>
+    <rect x="280" y="366" width="12" height="12" fill="#bfae94"/><text x="298" y="376">FraGNNet</text>
+    <rect x="375" y="366" width="12" height="12" fill="#b4a289"/><text x="393" y="376">MassFormer</text>
+    <rect x="480" y="366" width="12" height="12" fill="#a89780"/><text x="498" y="376">Graff-MS</text>
+    <rect x="570" y="366" width="12" height="12" fill="#9c8c76"/><text x="588" y="376">GNN</text>
+  </g>
+</svg>

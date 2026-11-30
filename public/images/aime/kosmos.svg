@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#857a6b"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6c7462"/>
+    </marker>
+  </defs>
+  <rect width="700" height="560" fill="#f3efe7"/>
+
+  <!-- Title row -->
+  <text x="350" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#262119">AIMe：一次预计算，无数次查询</text>
+
+  <!-- Panel 1: Generator -->
+  <rect x="20" y="48" width="210" height="250" rx="10" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="125" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#262119">① MS²KOSMOSGenerator</text>
+  <text x="125" y="88" text-anchor="middle" font-size="11" fill="#6b6153">生成并索引 · 离线一次</text>
+  <rect x="40" y="104" width="170" height="44" rx="6" fill="#eadfce" stroke="#c9b79b"/>
+  <text x="125" y="122" text-anchor="middle" font-size="12" fill="#6d5137">PubChem 结构</text>
+  <text x="125" y="139" text-anchor="middle" font-size="11" fill="#6b6153">m/z &lt; 1000 · 超过 1 亿个化合物</text>
+  <line x1="125" y1="148" x2="125" y2="168" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="40" y="172" width="170" height="44" rx="6" fill="#e4e9ef" stroke="#c6cfda"/>
+  <text x="125" y="190" text-anchor="middle" font-size="12" fill="#3b4f66">DeepMS²Reasoner</text>
+  <text x="125" y="207" text-anchor="middle" font-size="11" fill="#5a6b80">正/负离子 × 4 档碰撞能量</text>
+  <line x1="125" y1="216" x2="125" y2="236" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="40" y="240" width="170" height="44" rx="6" fill="#eadfce" stroke="#c9b79b"/>
+  <text x="125" y="258" text-anchor="middle" font-size="12" fill="#6d5137">超过 8 亿张预测 MS² 谱</text>
+  <text x="125" y="275" text-anchor="middle" font-size="11" fill="#6b6153">比实验参考库大约三个数量级</text>
+
+  <!-- Panel 2: KOSMOS -->
+  <rect x="245" y="48" width="210" height="250" rx="10" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="350" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#262119">② MS²KOSMOS</text>
+  <text x="350" y="88" text-anchor="middle" font-size="11" fill="#6b6153">碎片分子式坐标系</text>
+  <!-- cube -->
+  <g transform="translate(290,110)">
+    <polygon points="20,30 90,10 140,40 70,62" fill="#d9e2d6" stroke="#9aa88f"/>
+    <polygon points="20,30 70,62 70,130 20,96" fill="#c4d2c0" stroke="#9aa88f"/>
+    <polygon points="70,62 140,40 140,106 70,130" fill="#b3c4ae" stroke="#9aa88f"/>
+    <!-- network inside -->
+    <circle cx="80" cy="60" r="3" fill="#b24a36"/>
+    <circle cx="50" cy="80" r="2.5" fill="#403830"/>
+    <circle cx="110" cy="70" r="2.5" fill="#403830"/>
+    <circle cx="95" cy="100" r="2.5" fill="#403830"/>
+    <circle cx="60" cy="105" r="2.5" fill="#403830"/>
+    <line x1="80" y1="60" x2="50" y2="80" stroke="#403830" stroke-width="0.8"/>
+    <line x1="80" y1="60" x2="110" y2="70" stroke="#403830" stroke-width="0.8"/>
+    <line x1="50" y1="80" x2="60" y2="105" stroke="#403830" stroke-width="0.8"/>
+    <line x1="110" y1="70" x2="95" y2="100" stroke="#403830" stroke-width="0.8"/>
+    <line x1="60" y1="105" x2="95" y2="100" stroke="#403830" stroke-width="0.8"/>
+  </g>
+  <text x="350" y="262" text-anchor="middle" font-size="11" fill="#6b6153">每张谱 = 碎片分子式张成的向量</text>
+  <text x="350" y="279" text-anchor="middle" font-size="11" fill="#6b6153">正离子约 3000 万维 · 负离子约 2600 万维</text>
+
+  <!-- Panel 3: Mapper -->
+  <rect x="470" y="48" width="210" height="250" rx="10" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="575" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#262119">③ MS²KOSMOSMapper</text>
+  <text x="575" y="88" text-anchor="middle" font-size="11" fill="#6b6153">查询情境化 · 秒级</text>
+  <rect x="488" y="104" width="174" height="40" rx="6" fill="none" stroke="#857a6b" stroke-dasharray="5 4"/>
+  <text x="575" y="121" text-anchor="middle" font-size="12" fill="#403830">未知实验谱</text>
+  <text x="575" y="136" text-anchor="middle" font-size="11" fill="#6b6153">编码为碎片分子式向量</text>
+  <line x1="575" y1="144" x2="575" y2="162" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="488" y="166" width="174" height="40" rx="6" fill="#fbf8f2" stroke="#c9b79b"/>
+  <text x="575" y="183" text-anchor="middle" font-size="12" fill="#262119">分子式倒排索引粗筛</text>
+  <text x="575" y="198" text-anchor="middle" font-size="11" fill="#6b6153">只需共享 ≥ 1 个碎片分子式</text>
+  <line x1="575" y1="206" x2="575" y2="224" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="488" y="228" width="174" height="58" rx="6" fill="#e4e9ef" stroke="#c6cfda"/>
+  <text x="575" y="246" text-anchor="middle" font-size="12" fill="#3b4f66">精确实验条件下重排</text>
+  <text x="575" y="262" text-anchor="middle" font-size="11" fill="#5a6b80">DeepMS²Reasoner 逐候选预测</text>
+  <text x="575" y="278" text-anchor="middle" font-size="11" fill="#5a6b80">细粒度 · 能量依赖的一致性打分</text>
+
+  <!-- arrows between panels -->
+  <line x1="230" y1="173" x2="241" y2="173" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="455" y1="173" x2="466" y2="173" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- output -->
+  <line x1="575" y1="286" x2="575" y2="306" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="20" y="310" width="660" height="40" rx="8" fill="#eadfce" stroke="#c9b79b"/>
+  <text x="350" y="328" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6d5137">输出：排序候选 · 每个碎片的分子式与推定结构 · 带注释的碎裂 DAG（可回到 PubChem 结构邻域）</text>
+  <text x="350" y="344" text-anchor="middle" font-size="11" fill="#6b6153">目标不是「找到唯一最佳匹配」，而是「把未知谱放进结构相关的分子邻域」</text>
+
+  <!-- BLAST analogy -->
+  <text x="350" y="384" text-anchor="middle" font-size="13" font-weight="600" fill="#262119">与基因组同源搜索的类比</text>
+
+  <!-- Row A: BLAST -->
+  <text x="28" y="418" font-size="11.5" font-weight="600" fill="#6c7462">BLAST</text>
+  <rect x="28" y="428" width="140" height="40" rx="6" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="98" y="453" text-anchor="middle" font-size="12" fill="#262119">查询序列</text>
+  <line x1="168" y1="448" x2="198" y2="448" stroke="#6c7462" stroke-width="1.5" marker-end="url(#arrG)"/>
+  <rect x="202" y="428" width="140" height="40" rx="6" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="272" y="444" text-anchor="middle" font-size="12" fill="#262119">k-mer 编码</text>
+  <text x="272" y="460" text-anchor="middle" font-size="10.5" fill="#6b6153">精确匹配</text>
+  <line x1="342" y1="448" x2="372" y2="448" stroke="#6c7462" stroke-width="1.5" marker-end="url(#arrG)"/>
+  <rect x="376" y="428" width="140" height="40" rx="6" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="446" y="453" text-anchor="middle" font-size="12" fill="#262119">参考基因组</text>
+  <line x1="516" y1="448" x2="546" y2="448" stroke="#6c7462" stroke-width="1.5" marker-end="url(#arrG)"/>
+  <rect x="550" y="428" width="126" height="40" rx="6" fill="#dfe4d8" stroke="#9aa88f"/>
+  <text x="613" y="453" text-anchor="middle" font-size="12" fill="#3f4a37">同源排序候选</text>
+
+  <!-- Row B: AIMe -->
+  <text x="28" y="498" font-size="11.5" font-weight="600" fill="#b24a36">AIMe</text>
+  <rect x="28" y="508" width="140" height="40" rx="6" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="98" y="533" text-anchor="middle" font-size="12" fill="#262119">查询 MS² 谱</text>
+  <line x1="168" y1="528" x2="198" y2="528" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="202" y="508" width="140" height="40" rx="6" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="272" y="524" text-anchor="middle" font-size="12" fill="#262119">碎片分子式编码</text>
+  <text x="272" y="540" text-anchor="middle" font-size="10.5" fill="#6b6153">精确匹配</text>
+  <line x1="342" y1="528" x2="372" y2="528" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="376" y="508" width="140" height="40" rx="6" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="446" y="533" text-anchor="middle" font-size="12" fill="#262119">MS²KOSMOS</text>
+  <line x1="516" y1="528" x2="546" y2="528" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="550" y="508" width="126" height="40" rx="6" fill="#eadfce" stroke="#c9b79b"/>
+  <text x="613" y="533" text-anchor="middle" font-size="12" fill="#6d5137">结构邻域排序候选</text>
+</svg>

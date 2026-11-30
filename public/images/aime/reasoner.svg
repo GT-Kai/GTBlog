@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 660" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#857a6b"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4f6b8a"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b24a36"/>
+    </marker>
+  </defs>
+  <rect width="700" height="660" fill="#f3efe7"/>
+
+  <!-- precursor -->
+  <rect x="40" y="16" width="360" height="44" rx="8" fill="none" stroke="#857a6b" stroke-dasharray="5 4"/>
+  <text x="220" y="36" text-anchor="middle" font-size="13.5" fill="#403830">前体离子结构 + 实验条件</text>
+  <text x="220" y="52" text-anchor="middle" font-size="11.5" fill="#6b6153">[M+H]⁺ · 碰撞能量 · 仪器 · 加合物</text>
+  <line x1="220" y1="60" x2="220" y2="84" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- symbolic column header -->
+  <text x="220" y="104" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6d5137">符号侧 · 确定性化学算子</text>
+
+  <!-- operator 1 -->
+  <rect x="40" y="114" width="360" height="46" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="56" y="133" font-size="13.5" font-weight="600" fill="#262119">线性键断裂</text>
+  <text x="56" y="150" font-size="11.5" fill="#6b6153">一根键断成两个互补片段，两种电荷分配各算一个动作</text>
+  <!-- operator 2 -->
+  <rect x="40" y="166" width="360" height="46" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="56" y="185" font-size="13.5" font-weight="600" fill="#262119">环键断裂</text>
+  <text x="56" y="202" font-size="11.5" fill="#6b6153">开环后不立即脱离原子，须沿环逐步推进到分离为止</text>
+  <!-- operator 3 -->
+  <rect x="40" y="218" width="360" height="46" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="56" y="237" font-size="13.5" font-weight="600" fill="#262119">切除（excision）</text>
+  <text x="56" y="254" font-size="11.5" fill="#6b6153">挖掉内部子结构并重连，能表达前体中不存在的产物离子键</text>
+  <!-- feasibility -->
+  <rect x="40" y="270" width="360" height="40" rx="8" fill="#eadfce" stroke="#ddd4c5"/>
+  <text x="220" y="288" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6d5137">硬约束：连通性 · 氢平衡 · 价态</text>
+  <text x="220" y="303" text-anchor="middle" font-size="11" fill="#6b6153">不可行的动作直接丢弃；等价片段经规范图哈希合并为一个节点</text>
+
+  <!-- neural column -->
+  <rect x="440" y="114" width="220" height="196" rx="10" fill="#e4e9ef" stroke="#c6cfda"/>
+  <text x="550" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3b4f66">神经侧 · ALEA</text>
+  <text x="550" y="155" text-anchor="middle" font-size="11.5" fill="#4f6b8a">动作似然估计顾问</text>
+  <text x="550" y="176" text-anchor="middle" font-size="11.5" fill="#5a6b80">结构感知的图 Transformer</text>
+  <text x="550" y="196" text-anchor="middle" font-size="11.5" fill="#5a6b80">输入：当前片段的增广重原子图</text>
+  <text x="550" y="214" text-anchor="middle" font-size="11.5" fill="#5a6b80">+ 全局实验元数据（碰撞能量等）</text>
+  <line x1="460" y1="226" x2="640" y2="226" stroke="#c6cfda"/>
+  <text x="550" y="246" text-anchor="middle" font-size="12" font-weight="600" fill="#3b4f66">输出：单个概率分布</text>
+  <text x="550" y="264" text-anchor="middle" font-size="11.5" fill="#4f6b8a">所有动作 + 「停止」</text>
+  <text x="550" y="284" text-anchor="middle" font-size="11" fill="#6b6153">阈值以下的分支不展开</text>
+  <text x="550" y="300" text-anchor="middle" font-size="11" fill="#6b6153">无预设最大深度</text>
+
+  <!-- arrows between columns -->
+  <line x1="400" y1="176" x2="436" y2="176" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="418" y="168" text-anchor="middle" font-size="10.5" fill="#6c7462">可行片段</text>
+  <line x1="436" y1="256" x2="404" y2="256" stroke="#4f6b8a" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <text x="420" y="274" text-anchor="middle" font-size="10.5" fill="#4f6b8a">似然</text>
+
+  <!-- DAG section -->
+  <text x="220" y="340" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6d5137">碎裂 DAG · 概率质量沿路径传播</text>
+  <!-- root -->
+  <rect x="190" y="352" width="60" height="24" rx="6" fill="#eadfce" stroke="#c9b79b"/>
+  <text x="220" y="368" text-anchor="middle" font-size="11" fill="#6d5137">前体</text>
+  <!-- level 1 -->
+  <line x1="210" y1="376" x2="110" y2="412" stroke="#857a6b" stroke-width="1.2"/>
+  <text x="140" y="392" text-anchor="middle" font-size="10.5" fill="#6b6153">0.33</text>
+  <line x1="220" y1="376" x2="220" y2="412" stroke="#857a6b" stroke-width="1.2"/>
+  <text x="236" y="398" font-size="10.5" fill="#6b6153">0.30</text>
+  <line x1="230" y1="376" x2="320" y2="412" stroke="#b8ad9c" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="300" y="392" text-anchor="middle" font-size="10.5" fill="#9a8f7e">0.01</text>
+  <rect x="80" y="412" width="60" height="24" rx="6" fill="#fbf8f2" stroke="#c9b79b"/>
+  <text x="110" y="428" text-anchor="middle" font-size="11" fill="#262119">片段 A</text>
+  <rect x="190" y="412" width="60" height="24" rx="6" fill="#fbf8f2" stroke="#c9b79b"/>
+  <text x="220" y="428" text-anchor="middle" font-size="11" fill="#262119">片段 B</text>
+  <rect x="290" y="412" width="60" height="24" rx="6" fill="#ebe6dc" stroke="#c9b79b" stroke-dasharray="3 3"/>
+  <text x="320" y="428" text-anchor="middle" font-size="11" fill="#9a8f7e">剪枝</text>
+  <!-- level 2 -->
+  <line x1="110" y1="436" x2="80" y2="470" stroke="#857a6b" stroke-width="1.2"/>
+  <text x="84" y="456" text-anchor="end" font-size="10.5" fill="#6b6153">0.22</text>
+  <line x1="110" y1="436" x2="140" y2="470" stroke="#857a6b" stroke-width="1.2"/>
+  <text x="146" y="456" font-size="10.5" fill="#6b6153">0.30</text>
+  <line x1="220" y1="436" x2="220" y2="470" stroke="#857a6b" stroke-width="1.2"/>
+  <text x="236" y="456" font-size="10.5" fill="#6b6153">0.60</text>
+  <rect x="50" y="470" width="60" height="24" rx="6" fill="#fbf8f2" stroke="#c9b79b"/>
+  <text x="80" y="486" text-anchor="middle" font-size="11" fill="#262119">片段 A1</text>
+  <rect x="110" y="470" width="60" height="24" rx="6" fill="#fbf8f2" stroke="#c9b79b"/>
+  <text x="140" y="486" text-anchor="middle" font-size="11" fill="#262119">片段 A2</text>
+  <rect x="190" y="470" width="60" height="24" rx="6" fill="#fbf8f2" stroke="#c9b79b"/>
+  <text x="220" y="486" text-anchor="middle" font-size="11" fill="#262119">片段 B1</text>
+  <!-- halting probabilities -->
+  <text x="80" y="510" text-anchor="middle" font-size="10.5" fill="#6c7462">停止 0.48</text>
+  <text x="140" y="510" text-anchor="middle" font-size="10.5" fill="#6c7462">停止 0.70</text>
+  <text x="220" y="510" text-anchor="middle" font-size="10.5" fill="#6c7462">停止 0.40</text>
+  <text x="165" y="540" text-anchor="middle" font-size="11" fill="#6b6153">节点停止概率 × 累计到达概率 = 该片段的峰强度</text>
+
+  <!-- arrow to spectrum -->
+  <line x1="300" y1="470" x2="420" y2="470" stroke="#857a6b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="360" y="460" text-anchor="middle" font-size="10.5" fill="#6b6153">汇总</text>
+
+  <!-- spectrum: predicted up, experimental down -->
+  <rect x="430" y="352" width="240" height="236" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="550" y="372" text-anchor="middle" font-size="12" font-weight="600" fill="#4f6b8a">预测 MS² 谱</text>
+  <line x1="445" y1="470" x2="655" y2="470" stroke="#857a6b"/>
+  <text x="550" y="580" text-anchor="middle" font-size="12" font-weight="600" fill="#b24a36">实验 MS² 谱</text>
+  <!-- predicted bars (up) -->
+  <line x1="470" y1="470" x2="470" y2="430" stroke="#4f6b8a" stroke-width="3"/>
+  <line x1="495" y1="470" x2="495" y2="400" stroke="#4f6b8a" stroke-width="3"/>
+  <line x1="520" y1="470" x2="520" y2="445" stroke="#4f6b8a" stroke-width="3"/>
+  <line x1="560" y1="470" x2="560" y2="385" stroke="#4f6b8a" stroke-width="3"/>
+  <line x1="600" y1="470" x2="600" y2="420" stroke="#4f6b8a" stroke-width="3"/>
+  <line x1="635" y1="470" x2="635" y2="450" stroke="#4f6b8a" stroke-width="3"/>
+  <!-- experimental bars (down) -->
+  <line x1="470" y1="470" x2="470" y2="515" stroke="#b24a36" stroke-width="3"/>
+  <line x1="495" y1="470" x2="495" y2="555" stroke="#b24a36" stroke-width="3"/>
+  <line x1="520" y1="470" x2="520" y2="495" stroke="#b24a36" stroke-width="3"/>
+  <line x1="560" y1="470" x2="560" y2="540" stroke="#b24a36" stroke-width="3"/>
+  <line x1="600" y1="470" x2="600" y2="488" stroke="#b24a36" stroke-width="3"/>
+  <line x1="635" y1="470" x2="635" y2="505" stroke="#b24a36" stroke-width="3"/>
+
+  <!-- training loop -->
+  <path d="M670,470 C696,400 696,212 666,212" fill="none" stroke="#b24a36" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrR)"/>
+  <text x="640" y="618" text-anchor="end" font-size="11" fill="#b24a36">训练：最小化预测与实验谱的 KL 散度，误差反向塑造 ALEA</text>
+
+  <!-- legend -->
+  <rect x="40" y="560" width="360" height="80" rx="8" fill="none" stroke="#ddd4c5"/>
+  <text x="56" y="580" font-size="12" font-weight="600" fill="#6d5137">要点</text>
+  <text x="56" y="598" font-size="11" fill="#6b6153">· 推理时只走概率不可忽略的分支，多项式时间近似指数空间</text>
+  <text x="56" y="614" font-size="11" fill="#6b6153">· 每个峰都能回溯到一条显式碎裂路径与中间体结构</text>
+  <text x="56" y="630" font-size="11" fill="#6b6153">· 氢转移作为状态的一部分，后续决策依赖此前的事件序列</text>
+</svg>
