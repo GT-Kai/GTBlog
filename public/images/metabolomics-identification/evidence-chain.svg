@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <rect width="700" height="500" fill="#f3efe7"/>
+  <text x="350" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#262119">小分子质谱鉴定的四层证据链</text>
+  <text x="350" y="50" text-anchor="middle" font-size="11.5" fill="#6b6153">每一层都能把上限抬高一点，也都引入新的失败模式</text>
+
+  <!-- band 1 -->
+  <circle cx="58" cy="112" r="15" fill="#b24a36"/>
+  <text x="58" y="117" text-anchor="middle" font-size="12" font-weight="600" fill="#fbf8f2">1</text>
+  <rect x="88" y="76" width="548" height="72" rx="7" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <rect x="88" y="76" width="3" height="72" rx="1.5" fill="#b24a36"/>
+  <text x="106" y="100" font-size="15" font-weight="600" fill="#262119">测量</text>
+  <text x="150" y="100" font-size="9.5" letter-spacing="0.12em" fill="#857a6b">ACQUISITION</text>
+  <text x="106" y="124" font-size="11.5" fill="#6b6153">DDA · DIA · 离子淌度 CCS · MS³ / EAD</text>
+  <line x1="424" y1="88" x2="424" y2="136" stroke="#e7e0d4"/>
+  <text x="438" y="104" font-size="10.5" fill="#8a6845">上限</text>
+  <text x="438" y="121" font-size="10.5" fill="#6b6153">没采到的碎片，</text>
+  <text x="438" y="135" font-size="10.5" fill="#6b6153">算法补不回来</text>
+  <line x1="58" y1="127" x2="58" y2="155" stroke="#857a6b" stroke-width="1.2"/>
+  <path d="M54,151 L58,157 L62,151" fill="none" stroke="#857a6b" stroke-width="1.2"/>
+
+  <!-- band 2 -->
+  <circle cx="58" cy="204" r="15" fill="#b24a36"/>
+  <text x="58" y="209" text-anchor="middle" font-size="12" font-weight="600" fill="#fbf8f2">2</text>
+  <rect x="88" y="168" width="548" height="72" rx="7" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <rect x="88" y="168" width="3" height="72" rx="1.5" fill="#b24a36"/>
+  <text x="106" y="192" font-size="15" font-weight="600" fill="#262119">参考</text>
+  <text x="150" y="192" font-size="9.5" letter-spacing="0.12em" fill="#857a6b">REFERENCE</text>
+  <text x="106" y="216" font-size="11.5" fill="#6b6153">实验谱库 · 预测谱 · 自监督嵌入 · 分子网络</text>
+  <line x1="424" y1="180" x2="424" y2="228" stroke="#e7e0d4"/>
+  <text x="438" y="196" font-size="10.5" fill="#8a6845">搜索空间</text>
+  <text x="438" y="213" font-size="10.5" fill="#6b6153">库外分子只能</text>
+  <text x="438" y="227" font-size="10.5" fill="#6b6153">给出假设</text>
+  <line x1="58" y1="219" x2="58" y2="247" stroke="#857a6b" stroke-width="1.2"/>
+  <path d="M54,243 L58,249 L62,243" fill="none" stroke="#857a6b" stroke-width="1.2"/>
+
+  <!-- band 3 -->
+  <circle cx="58" cy="296" r="15" fill="#b24a36"/>
+  <text x="58" y="301" text-anchor="middle" font-size="12" font-weight="600" fill="#fbf8f2">3</text>
+  <rect x="88" y="260" width="548" height="72" rx="7" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <rect x="88" y="260" width="3" height="72" rx="1.5" fill="#b24a36"/>
+  <text x="106" y="284" font-size="15" font-weight="600" fill="#262119">推断</text>
+  <text x="150" y="284" font-size="9.5" letter-spacing="0.12em" fill="#857a6b">INFERENCE</text>
+  <text x="106" y="308" font-size="11.5" fill="#6b6153">分子式 · 分子指纹 · 库检索 · 生成式结构</text>
+  <line x1="424" y1="272" x2="424" y2="320" stroke="#e7e0d4"/>
+  <text x="438" y="288" font-size="10.5" fill="#8a6845">候选</text>
+  <text x="438" y="305" font-size="10.5" fill="#6b6153">排序分数不是</text>
+  <text x="438" y="319" font-size="10.5" fill="#6b6153">校准后的概率</text>
+  <line x1="58" y1="311" x2="58" y2="339" stroke="#857a6b" stroke-width="1.2"/>
+  <path d="M54,335 L58,341 L62,335" fill="none" stroke="#857a6b" stroke-width="1.2"/>
+
+  <!-- band 4 -->
+  <circle cx="58" cy="388" r="15" fill="#6c7462"/>
+  <text x="58" y="393" text-anchor="middle" font-size="12" font-weight="600" fill="#fbf8f2">4</text>
+  <rect x="88" y="352" width="548" height="72" rx="7" fill="#eef0e8" stroke="#d8dccb"/>
+  <rect x="88" y="352" width="3" height="72" rx="1.5" fill="#6c7462"/>
+  <text x="106" y="376" font-size="15" font-weight="600" fill="#262119">置信</text>
+  <text x="150" y="376" font-size="9.5" letter-spacing="0.12em" fill="#857a6b">CONFIDENCE</text>
+  <text x="106" y="400" font-size="11.5" fill="#6b6153">MSI 级别 · 1/N · FDR · 标准品验证</text>
+  <line x1="424" y1="364" x2="424" y2="412" stroke="#d8dccb"/>
+  <text x="438" y="380" font-size="10.5" fill="#6c7462">结论</text>
+  <text x="438" y="397" font-size="10.5" fill="#6b6153">没有校准的注释</text>
+  <text x="438" y="411" font-size="10.5" fill="#6b6153">只是线索</text>
+
+  <!-- bottom note -->
+  <rect x="88" y="446" width="548" height="34" rx="6" fill="none" stroke="#ddd4c5" stroke-dasharray="4 4"/>
+  <text x="362" y="467" text-anchor="middle" font-size="11" fill="#857a6b">算法主要在第 3 层工作；第 1、2 层决定它能看到什么，第 4 层决定它能不能被写成结论。</text>
+</svg>

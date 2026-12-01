@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b24a36"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#857a6b"/>
+    </marker>
+  </defs>
+  <rect width="700" height="500" fill="#f3efe7"/>
+
+  <text x="350" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#262119">碎裂图与碎裂树：假设空间 vs 选中的解释</text>
+  <text x="350" y="50" text-anchor="middle" font-size="11.5" fill="#6b6153">图保留所有可行路径；树只保留一组自洽的碎裂级联</text>
+
+  <!-- left panel -->
+  <rect x="40" y="80" width="260" height="340" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+  <text x="170" y="107" text-anchor="middle" font-size="12.5" font-weight="600" fill="#262119">候选结构</text>
+
+  <!-- simple molecule -->
+  <g stroke="#403830" stroke-width="1.8" fill="none">
+    <polygon points="170,168 206,189 206,231 170,252 134,231 134,189"/>
+    <line x1="206" y1="189" x2="240" y2="168"/>
+    <line x1="170" y1="168" x2="170" y2="130"/>
+    <line x1="134" y1="231" x2="100" y2="252"/>
+  </g>
+  <text x="240" y="164" font-size="11" fill="#b24a36" font-weight="600">O</text>
+  <text x="170" y="124" text-anchor="middle" font-size="11" fill="#b24a36" font-weight="600">N</text>
+  <text x="96" y="256" text-anchor="middle" font-size="11" fill="#b24a36" font-weight="600">O</text>
+
+  <!-- cleavage marks -->
+  <g stroke="#b24a36" stroke-width="1.4" stroke-dasharray="3 2">
+    <line x1="181" y1="190" x2="195" y2="166"/>
+    <line x1="181" y1="230" x2="195" y2="254"/>
+    <line x1="215" y1="190" x2="231" y2="167"/>
+  </g>
+
+  <text x="170" y="292" text-anchor="middle" font-size="10.5" fill="#6b6153">枚举规则：断键 · 氢重排 · 开环</text>
+  <text x="170" y="310" text-anchor="middle" font-size="10.5" fill="#6b6153">硬约束：质量 · 价态 · 连通性</text>
+  <text x="170" y="328" text-anchor="middle" font-size="10.5" fill="#6b6153">同一结构 → 多种碎裂假设</text>
+
+  <text x="170" y="370" text-anchor="middle" font-size="10.5" fill="#8a6845">碎裂图的规模由枚举规则决定</text>
+  <text x="170" y="388" text-anchor="middle" font-size="10.5" fill="#8a6845">树的形状由打分/优化决定</text>
+
+  <!-- right panel -->
+  <text x="500" y="107" text-anchor="middle" font-size="12.5" font-weight="600" fill="#262119">碎裂图 / 碎裂树</text>
+
+  <!-- edges -->
+  <g stroke="#b24a36" stroke-width="1.7" fill="none" marker-end="url(#arrow)">
+    <path d="M500,158 L500,216"/>
+    <path d="M500,158 L400,216"/>
+    <path d="M500,158 L600,216"/>
+    <path d="M400,246 L450,306"/>
+    <path d="M600,246 L550,306"/>
+  </g>
+  <path d="M500,246 L450,306" stroke="#857a6b" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-gray)"/>
+
+  <!-- edge labels -->
+  <text x="506" y="188" font-size="9.5" fill="#857a6b">−CO₂</text>
+  <text x="421" y="188" text-anchor="end" font-size="9.5" fill="#857a6b">−H₂O</text>
+  <text x="579" y="188" font-size="9.5" fill="#857a6b">−C₂H₄O</text>
+  <text x="403" y="282" text-anchor="end" font-size="9.5" fill="#857a6b">−CO</text>
+  <text x="488" y="292" font-size="9.5" fill="#857a6b">−H₂O</text>
+  <text x="596" y="282" font-size="9.5" fill="#857a6b">−H₂O</text>
+
+  <!-- nodes -->
+  <rect x="450" y="122" width="100" height="36" rx="18" fill="#b24a36"/>
+  <text x="500" y="145" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fbf8f2">M+H⁺</text>
+
+  <rect x="368" y="216" width="64" height="30" rx="7" fill="#fbf8f2" stroke="#b24a36" stroke-width="1.4"/>
+  <text x="400" y="236" text-anchor="middle" font-size="11" font-weight="600" fill="#262119">F1</text>
+  <rect x="468" y="216" width="64" height="30" rx="7" fill="#fbf8f2" stroke="#b24a36" stroke-width="1.4"/>
+  <text x="500" y="236" text-anchor="middle" font-size="11" font-weight="600" fill="#262119">F2</text>
+  <rect x="568" y="216" width="64" height="30" rx="7" fill="#fbf8f2" stroke="#b24a36" stroke-width="1.4"/>
+  <text x="600" y="236" text-anchor="middle" font-size="11" font-weight="600" fill="#262119">F3</text>
+
+  <rect x="418" y="306" width="64" height="30" rx="7" fill="#eadfce" stroke="#8a6845" stroke-width="1.4"/>
+  <text x="450" y="326" text-anchor="middle" font-size="11" font-weight="600" fill="#403830">F4</text>
+  <rect x="518" y="306" width="64" height="30" rx="7" fill="#fbf8f2" stroke="#b24a36" stroke-width="1.4"/>
+  <text x="550" y="326" text-anchor="middle" font-size="11" font-weight="600" fill="#262119">F5</text>
+
+  <!-- F4 two parents annotation -->
+  <text x="450" y="352" text-anchor="middle" font-size="9" fill="#8a6845">两条路径到达同一碎片</text>
+
+  <!-- legend -->
+  <line x1="360" y1="386" x2="392" y2="386" stroke="#b24a36" stroke-width="1.8"/>
+  <text x="400" y="389" font-size="9.5" fill="#6b6153">选中的树边</text>
+  <line x1="500" y1="386" x2="532" y2="386" stroke="#857a6b" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="540" y="389" font-size="9.5" fill="#6b6153">图中存在、树未选</text>
+
+  <text x="350" y="427" text-anchor="middle" font-size="10.5" fill="#857a6b">节点：碎片/离子；边：中性丢失或碎裂反应</text>
+
+  <rect x="70" y="450" width="560" height="34" rx="6" fill="none" stroke="#ddd4c5" stroke-dasharray="4 4"/>
+  <text x="350" y="471" text-anchor="middle" font-size="10.5" fill="#6b6153">同一碎片可由多条路径到达 → DAG；树必须为每个节点选择一个父节点。</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="e-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b24a36"/>
+    </marker>
+    <marker id="e-arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#857a6b"/>
+    </marker>
+  </defs>
+  <rect width="700" height="500" fill="#f3efe7"/>
+  <text x="350" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#262119">QCEIMS 的能量图像：垂直电离、内转换与解离</text>
+  <text x="350" y="50" text-anchor="middle" font-size="11.5" fill="#6b6153">示意，不按比例；真实计算中每条轨迹的初始构象与能量都不同</text>
+
+  <!-- axes -->
+  <line x1="80" y1="400" x2="650" y2="400" stroke="#857a6b" stroke-width="1.2" marker-end="url(#e-arrow-gray)"/>
+  <line x1="80" y1="400" x2="80" y2="70" stroke="#857a6b" stroke-width="1.2" marker-end="url(#e-arrow-gray)"/>
+  <text x="365" y="428" text-anchor="middle" font-size="10.5" fill="#6b6153">反应坐标 / 时间 →</text>
+  <text x="45" y="235" text-anchor="middle" font-size="10.5" fill="#6b6153" transform="rotate(-90 45 235)">能量</text>
+
+  <!-- neutral PES -->
+  <path d="M100,310 Q210,400 320,310" fill="none" stroke="#403830" stroke-width="2"/>
+  <text x="210" y="390" text-anchor="middle" font-size="10.5" fill="#403830">中性分子</text>
+
+  <!-- excited cation PES -->
+  <path d="M100,120 Q360,210 620,120" fill="none" stroke="#857a6b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="170" y="110" text-anchor="middle" font-size="9.5" fill="#857a6b">激发态阳离子</text>
+
+  <!-- cation ground PES -->
+  <path d="M100,210 Q360,310 620,210" fill="none" stroke="#b24a36" stroke-width="2"/>
+  <text x="360" y="285" text-anchor="middle" font-size="10.5" fill="#8a6845">阳离子基态</text>
+
+  <!-- vertical ionization -->
+  <line x1="210" y1="365" x2="210" y2="151" stroke="#b24a36" stroke-width="2" marker-end="url(#e-arrow)"/>
+  <text x="220" y="330" font-size="10.5" font-weight="600" fill="#b24a36">垂直电离</text>
+  <text x="220" y="345" font-size="9.5" fill="#857a6b">Franck–Condon</text>
+
+  <!-- IEE -->
+  <line x1="272" y1="160" x2="272" y2="254" stroke="#8a6845" stroke-width="1.2" marker-start="url(#e-arrow-gray)" marker-end="url(#e-arrow-gray)"/>
+  <text x="280" y="205" font-size="10" font-weight="600" fill="#8a6845">IEE</text>
+  <text x="280" y="219" font-size="8.5" fill="#857a6b">→ 振动能</text>
+
+  <!-- IC -->
+  <path d="M210,151 Q265,190 340,250" fill="none" stroke="#8a6845" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#e-arrow-gray)"/>
+  <text x="250" y="132" font-size="9.5" fill="#8a6845">IC + 振动能再分配</text>
+
+  <!-- dissociation path -->
+  <path d="M360,255 Q460,130 560,290" fill="none" stroke="#b24a36" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#e-arrow)"/>
+  <text x="468" y="168" text-anchor="middle" font-size="9.5" fill="#b24a36">解离 / 重排</text>
+
+  <!-- products -->
+  <line x1="540" y1="286" x2="610" y2="286" stroke="#403830" stroke-width="2"/>
+  <line x1="555" y1="314" x2="625" y2="314" stroke="#403830" stroke-width="2"/>
+  <text x="615" y="302" font-size="9.5" fill="#403830">碎片 + 中性</text>
+
+  <!-- ensemble note -->
+  <text x="540" y="352" text-anchor="middle" font-size="9.5" fill="#857a6b">不同轨迹 → 不同产物</text>
+
+  <!-- bottom note -->
+  <rect x="80" y="450" width="540" height="34" rx="6" fill="none" stroke="#ddd4c5" stroke-dasharray="4 4"/>
+  <text x="350" y="471" text-anchor="middle" font-size="10" fill="#6b6153">QCEIMS 不追踪入射电子，而是把 70 eV 的后果压缩成垂直电离 + IEE。</text>
+</svg>

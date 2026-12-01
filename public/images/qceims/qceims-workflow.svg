@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#857a6b"/>
+    </marker>
+  </defs>
+  <rect width="700" height="560" fill="#f3efe7"/>
+  <text x="350" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#262119">QCEIMS 的一次模拟：从构象到谱图</text>
+  <text x="350" y="50" text-anchor="middle" font-size="11.5" fill="#6b6153">不查谱库、不写碎裂规则；让每条轨迹在量子化学势能面上自己断键</text>
+
+  <!-- steps -->
+  <g>
+    <circle cx="92" cy="113" r="15" fill="#b24a36"/>
+    <text x="92" y="118" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fbf8f2">1</text>
+    <rect x="120" y="80" width="540" height="66" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <text x="140" y="106" font-size="14.5" font-weight="600" fill="#262119">构象采样</text>
+    <text x="140" y="128" font-size="11.5" fill="#6b6153">中性分子先做平衡 MD，随机抽取一批快照作为起始几何</text>
+    <line x1="92" y1="128" x2="92" y2="154" stroke="#857a6b" stroke-width="1.2" marker-end="url(#arr)"/>
+  </g>
+
+  <g>
+    <circle cx="92" cy="197" r="15" fill="#b24a36"/>
+    <text x="92" y="202" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fbf8f2">2</text>
+    <rect x="120" y="164" width="540" height="66" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <text x="140" y="190" font-size="14.5" font-weight="600" fill="#262119">垂直电离</text>
+    <text x="140" y="212" font-size="11.5" fill="#6b6153">去掉一个价电子，计算 IP；按模型分配 IEE 与内转换时间</text>
+    <line x1="92" y1="212" x2="92" y2="238" stroke="#857a6b" stroke-width="1.2" marker-end="url(#arr)"/>
+  </g>
+
+  <g>
+    <circle cx="92" cy="281" r="15" fill="#b24a36"/>
+    <text x="92" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fbf8f2">3</text>
+    <rect x="120" y="248" width="540" height="66" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <text x="140" y="274" font-size="14.5" font-weight="600" fill="#262119">生产轨迹</text>
+    <text x="140" y="296" font-size="11.5" fill="#6b6153">在阳离子势能面上跑 BOMD；0.5 fs 步长，NVE 系综，数千条轨迹</text>
+    <line x1="92" y1="296" x2="92" y2="322" stroke="#857a6b" stroke-width="1.2" marker-end="url(#arr)"/>
+  </g>
+
+  <g>
+    <circle cx="92" cy="365" r="15" fill="#b24a36"/>
+    <text x="92" y="370" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fbf8f2">4</text>
+    <rect x="120" y="332" width="540" height="66" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <text x="140" y="358" font-size="14.5" font-weight="600" fill="#262119">电荷分配与级联</text>
+    <text x="140" y="380" font-size="11.5" fill="#6b6153">碎片 IP → Boltzmann 电荷；带电荷的碎片继续碎裂</text>
+    <line x1="92" y1="380" x2="92" y2="406" stroke="#857a6b" stroke-width="1.2" marker-end="url(#arr)"/>
+  </g>
+
+  <g>
+    <circle cx="92" cy="449" r="15" fill="#6c7462"/>
+    <text x="92" y="454" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fbf8f2">5</text>
+    <rect x="120" y="416" width="540" height="66" rx="8" fill="#eef0e8" stroke="#d8dccb"/>
+    <text x="140" y="442" font-size="14.5" font-weight="600" fill="#262119">统计成谱</text>
+    <text x="140" y="464" font-size="11.5" fill="#6b6153">累计所有带电碎片；叠加同位素分布；归一化为峰强</text>
+  </g>
+
+  <rect x="120" y="506" width="540" height="34" rx="6" fill="none" stroke="#ddd4c5" stroke-dasharray="4 4"/>
+  <text x="390" y="527" text-anchor="middle" font-size="10.5" fill="#6b6153">每一步都是近似：构象、IEE、势能面、电荷与有限模拟时间。</text>
+</svg>
