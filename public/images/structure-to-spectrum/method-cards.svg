@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <rect width="700" height="560" fill="#f3efe7"/>
+  <text x="350" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#262119">七条结构→谱图预测路线：中间表示与误差来源</text>
+  <text x="350" y="50" text-anchor="middle" font-size="11.5" fill="#6b6153">同一张谱可以由不同中间表示生成；误差来源不同，才可能互补</text>
+
+  <!-- card 1 -->
+  <g>
+    <rect x="24" y="70" width="208" height="132" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <rect x="24" y="70" width="4" height="132" rx="2" fill="#b08d5f"/>
+    <text x="40" y="94" font-size="12.5" font-weight="600" fill="#262119">规则 / 组合枚举</text>
+    <text x="40" y="112" font-size="9.6" fill="#857a6b">MetFrag · MAGMa · MS-FINDER</text>
+    <line x1="40" y1="121" x2="216" y2="121" stroke="#eee6d8"/>
+    <text x="40" y="141" font-size="9" fill="#a89b88">表示</text>
+    <text x="72" y="141" font-size="9.5" fill="#403830">理论碎片 + 子结构匹配</text>
+    <text x="40" y="161" font-size="9" fill="#a89b88">误差</text>
+    <text x="72" y="161" font-size="9.5" fill="#403830">规则覆盖不到重排与环化</text>
+    <text x="40" y="181" font-size="8.8" fill="#a89b88">不预测强度；组合随分子式膨胀</text>
+  </g>
+
+  <!-- card 2 -->
+  <g>
+    <rect x="244" y="70" width="208" height="132" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <rect x="244" y="70" width="4" height="132" rx="2" fill="#b24a36"/>
+    <text x="260" y="94" font-size="12.5" font-weight="600" fill="#262119">概率碎裂</text>
+    <text x="260" y="112" font-size="9.6" fill="#857a6b">CFM-ID 4.0</text>
+    <line x1="260" y1="121" x2="436" y2="121" stroke="#eee6d8"/>
+    <text x="260" y="141" font-size="9" fill="#a89b88">表示</text>
+    <text x="292" y="141" font-size="9.5" fill="#403830">带转移概率的碎裂 DAG</text>
+    <text x="260" y="161" font-size="9" fill="#a89b88">误差</text>
+    <text x="292" y="161" font-size="9.5" fill="#403830">枚举仍受规则限制</text>
+    <text x="260" y="181" font-size="8.8" fill="#a89b88">强度偏差；条件依赖明显</text>
+  </g>
+
+  <!-- card 3 -->
+  <g>
+    <rect x="464" y="70" width="208" height="132" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <rect x="464" y="70" width="4" height="132" rx="2" fill="#8f3a2b"/>
+    <text x="480" y="94" font-size="12.5" font-weight="600" fill="#262119">组合优化 / 树重建</text>
+    <text x="480" y="112" font-size="9.6" fill="#857a6b">SIRIUS · ZODIAC · Passatutto</text>
+    <line x1="480" y1="121" x2="656" y2="121" stroke="#eee6d8"/>
+    <text x="480" y="141" font-size="9" fill="#a89b88">表示</text>
+    <text x="512" y="141" font-size="9.5" fill="#403830">分子式 + 最优碎裂树</text>
+    <text x="480" y="161" font-size="9" fill="#a89b88">误差</text>
+    <text x="512" y="161" font-size="9.5" fill="#403830">树伪影；不直接给结构</text>
+    <text x="480" y="181" font-size="8.8" fill="#a89b88">pull-up / parallelogram</text>
+  </g>
+
+  <!-- card 4 -->
+  <g>
+    <rect x="24" y="212" width="208" height="132" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <rect x="24" y="212" width="4" height="132" rx="2" fill="#6c7462"/>
+    <text x="40" y="236" font-size="12.5" font-weight="600" fill="#262119">神经图生成</text>
+    <text x="40" y="254" font-size="9.6" fill="#857a6b">ICEBERG · FraGNNet</text>
+    <line x1="40" y1="263" x2="216" y2="263" stroke="#eee6d8"/>
+    <text x="40" y="283" font-size="9" fill="#a89b88">表示</text>
+    <text x="72" y="283" font-size="9.5" fill="#403830">学习到的碎裂 DAG</text>
+    <text x="40" y="303" font-size="9" fill="#a89b88">误差</text>
+    <text x="72" y="303" font-size="9.5" fill="#403830">继承 MAGMa 标签偏差</text>
+    <text x="40" y="323" font-size="8.8" fill="#a89b88">需价态 / 连通性校验</text>
+  </g>
+
+  <!-- card 5 -->
+  <g>
+    <rect x="244" y="212" width="208" height="132" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <rect x="244" y="212" width="4" height="132" rx="2" fill="#6c7462"/>
+    <text x="260" y="236" font-size="12.5" font-weight="600" fill="#262119">端到端神经预测</text>
+    <text x="260" y="254" font-size="9.6" fill="#857a6b">NEIMS · GrAFF-MS · RASSP</text>
+    <line x1="260" y1="263" x2="436" y2="263" stroke="#eee6d8"/>
+    <text x="260" y="283" font-size="9" fill="#a89b88">表示</text>
+    <text x="292" y="283" font-size="9.5" fill="#403830">谱图或公式强度</text>
+    <text x="260" y="303" font-size="9" fill="#a89b88">误差</text>
+    <text x="292" y="303" font-size="9.5" fill="#403830">黑箱；条件 / 骨架外推弱</text>
+    <text x="260" y="323" font-size="8.8" fill="#a89b88">不显式建图</text>
+  </g>
+
+  <!-- card 6 -->
+  <g>
+    <rect x="464" y="212" width="208" height="132" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <rect x="464" y="212" width="4" height="132" rx="2" fill="#7a5c49"/>
+    <text x="480" y="236" font-size="12.5" font-weight="600" fill="#262119">神经-符号</text>
+    <text x="480" y="254" font-size="9.6" fill="#857a6b">AIMe DeepMS²Reasoner</text>
+    <line x1="480" y1="263" x2="656" y2="263" stroke="#eee6d8"/>
+    <text x="480" y="283" font-size="9" fill="#a89b88">表示</text>
+    <text x="512" y="283" font-size="9.5" fill="#403830">化学动作空间中的 DAG</text>
+    <text x="480" y="303" font-size="9" fill="#a89b88">误差</text>
+    <text x="512" y="303" font-size="9.5" fill="#403830">Markov、剪枝、算子有限</text>
+    <text x="480" y="323" font-size="8.8" fill="#a89b88">路径可追溯；异构体弱</text>
+  </g>
+
+  <!-- card 7 -->
+  <g>
+    <rect x="24" y="354" width="208" height="132" rx="8" fill="#fbf8f2" stroke="#ddd4c5"/>
+    <rect x="24" y="354" width="4" height="132" rx="2" fill="#857a6b"/>
+    <text x="40" y="378" font-size="12.5" font-weight="600" fill="#262119">物理模拟</text>
+    <text x="40" y="396" font-size="9.6" fill="#857a6b">QCEIMS · QCxMS</text>
+    <line x1="40" y1="405" x2="216" y2="405" stroke="#eee6d8"/>
+    <text x="40" y="425" font-size="9" fill="#a89b88">表示</text>
+    <text x="72" y="425" font-size="9.5" fill="#403830">MD 轨迹与碎片统计</text>
+    <text x="40" y="445" font-size="9" fill="#a89b88">误差</text>
+    <text x="72" y="445" font-size="9.5" fill="#403830">极慢；半经验近似</text>
+    <text x="40" y="465" font-size="8.8" fill="#a89b88">模拟时间远短于实验</text>
+  </g>
+
+  <!-- card 8 -->
+  <g>
+    <rect x="244" y="354" width="208" height="132" rx="8" fill="#ece7dc" stroke="#c9bfae" stroke-dasharray="5 4"/>
+    <text x="260" y="378" font-size="12.5" font-weight="600" fill="#262119">共同瓶颈</text>
+    <text x="260" y="396" font-size="9.6" fill="#857a6b">强度校准 · 条件泛化 · 同分异构体</text>
+    <line x1="260" y1="405" x2="436" y2="405" stroke="#d8cebd"/>
+    <text x="260" y="425" font-size="9" fill="#a89b88">判断</text>
+    <text x="292" y="425" font-size="9.5" fill="#403830">单靠一种方法无法解决</text>
+    <text x="260" y="445" font-size="9" fill="#a89b88">方向</text>
+    <text x="292" y="445" font-size="9.5" fill="#403830">互补路线 + 正交证据</text>
+    <text x="260" y="465" font-size="8.8" fill="#a89b88">不要只追一个排行榜分数</text>
+  </g>
+
+  <!-- card 9 -->
+  <g>
+    <rect x="464" y="354" width="208" height="132" rx="8" fill="#ece7dc" stroke="#c9bfae" stroke-dasharray="5 4"/>
+    <text x="480" y="378" font-size="12.5" font-weight="600" fill="#262119">评测要分三层</text>
+    <text x="480" y="396" font-size="9.6" fill="#857a6b">谱相似度 · 图正确性 · 鉴定置信度</text>
+    <line x1="480" y1="405" x2="656" y2="405" stroke="#d8cebd"/>
+    <text x="480" y="425" font-size="9" fill="#a89b88">风险</text>
+    <text x="512" y="425" font-size="9.5" fill="#403830">只看余弦会高估能力</text>
+    <text x="480" y="445" font-size="9" fill="#a89b88">缺口</text>
+    <text x="512" y="445" font-size="9.5" fill="#403830">图级基准仍然缺失</text>
+    <text x="480" y="465" font-size="8.8" fill="#a89b88">top-k 不等于校准置信度</text>
+  </g>
+
+  <text x="350" y="516" text-anchor="middle" font-size="9.5" fill="#857a6b">位置不代表性能排名；同一方法可能跨路线。互补的前提是误差来源不同，而不是名字不同。</text>
+  <text x="350" y="536" text-anchor="middle" font-size="9" fill="#a89b88">注：AIMe 数据来自 2026 年 bioRxiv 预印本，按预印本口径解读。</text>
+</svg>
